@@ -62,6 +62,8 @@ def final_answer_node(state: Dict[str, Any]) -> Dict[str, Any]:
         }
         claim_analysis.append(analysis)
 
+    findings_summary = state.get("article_findings_summary") or {}
+
     summary = {
         "verdict": verdict,
         "confidence": confidence,
@@ -71,6 +73,14 @@ def final_answer_node(state: Dict[str, Any]) -> Dict[str, Any]:
         "sources": all_sources,
         "claim_analysis": claim_analysis,
         "rewrite_suggestion": rewrite_suggestion,
+        "findings_summary": findings_summary.get("summary", ""),
+        "findings_summary_meta": {
+            "success": findings_summary.get("success", False),
+            "error": findings_summary.get("error"),
+            "word_count": findings_summary.get("word_count", 0),
+            "model": findings_summary.get("model", ""),
+            "sources_included": findings_summary.get("sources_included", 0),
+        },
     }
 
     return {"final_answer": summary}

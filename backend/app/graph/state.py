@@ -11,6 +11,9 @@ class GraphState(TypedDict, total=False):
     input_type: str
     source_url: str
 
+    # fetched article metadata (populated by fetch_url_node)
+    fetched_article: Dict[str, Any]
+
     # extracted structure
     extracted_claims: List[Dict[str, Any]]
     entities: List[str]
@@ -47,6 +50,9 @@ class GraphState(TypedDict, total=False):
     verification_result: Dict[str, Any]
     post_safety_flags: List[str]
     human_review: Dict[str, Any]
+
+    # LLM summary of extracted articles (Ollama)
+    article_findings_summary: Dict[str, Any]
 
     # final
     final_answer: Dict[str, Any]

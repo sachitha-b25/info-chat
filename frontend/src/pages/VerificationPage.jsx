@@ -28,7 +28,7 @@ const VerificationPage = () => {
       setError({
         title: 'Verification Failed',
         message: err.message || 'Unable to process verification request',
-        details: err.response?.data?.detail || err.toString()
+        details: err.response?.data?.detail || err.toString(),
       });
     } finally {
       setLoading(false);
@@ -43,18 +43,16 @@ const VerificationPage = () => {
 
   return (
     <Layout title="Verification System">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Input Section */}
-        <div className="pt-12 pb-8">
+      <div className="w-full max-w-[1600px] mx-auto">
+        <div className="sticky top-0 z-20 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 pt-4 pb-4 bg-gradient-to-b from-slate-50/98 via-slate-50/90 to-transparent backdrop-blur-md border-b border-slate-200/40 mb-6">
           <VerificationInput onSubmit={handleVerify} isLoading={loading} />
         </div>
 
-        {/* Results Section */}
-        <div className="pb-12">
+        <div className="pb-12 min-h-[50vh]">
           {loading && <LoadingState />}
 
           {error && !loading && (
-            <div className="py-8">
+            <div className="py-8 max-w-2xl mx-auto">
               <ErrorState
                 title={error.title}
                 message={error.message}

@@ -5,12 +5,18 @@ const DetailsTab = ({ data }) => {
   if (!data || !data.result) return null;
 
   const result = data.result;
+  const fullState = data.full_state || {};
   const verdict = result.verdict || 'unknown';
   const confidence = result.confidence || 0;
   const sources = result.sources || [];
   const claimAnalysis = result.claim_analysis || [];
   const flags = result.flags || [];
   const evidenceCount = result.evidence_count || 0;
+  
+  // Get fetched article info if URL was used
+  const fetchedArticle = fullState.fetched_article || null;
+  const inputType = fullState.input_type || '';
+  const sourceUrl = fullState.source_url || '';
 
   const getSourceCredibility = (url) => {
     if (!url) return 'standard';
@@ -125,6 +131,85 @@ const DetailsTab = ({ data }) => {
 
   return (
     <div className="space-y-8 py-6">
+      {/* URL FETCH DETAILS (if URL was used) */}
+      {inputType === 'url' && fetchedArticle && (
+        <div>
+          <div className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">
+            URL Fetch Details
+          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-white border border-slate-200 rounded-lg p-4 space-y-4"
+          >
+            <div>
+              <div className="text-xs font-bold text-slate-600 uppercase tracking-wide mb-2">
+                Source URL
+              </div>
+              <a 
+                href={sourceUrl} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-sm text-blue-600 hover:text-blue-800 break-all"
+              >
+                {sourceUrl}
+              </a>
+            </div>
+            <div>
+              <div className="text-xs font-bold text-slate-600 uppercase tracking-wide mb-2">
+                Article Title
+              </div>
+              <div className="text-sm text-slate-900">{fetchedArticle.title || 'Untitled'}</div>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <div>
+                <div className="text-xs text-slate-600 uppercase tracking-wide mb-1">Word Count</div>
+                <div className="text-lg font-bold text-slate-900">{fetchedArticle.word_count || 0}</div>
+              </div>
+              <div>
+                <div className="text-xs text-slate-600 uppercase tracking-wide mb-1">Fetch Method</div>
+                <div className="text-lg font-bold text-slate-900 capitalize">{fetchedArticle.method_used || 'N/A'}</div>
+              </div>
+              <div>
+                <div className="text-xs text-slate-600 uppercase tracking-wide mb-1">External Sources</div>
+                <div className="text-lg font-bold text-slate-900">{fetchedArticle.source_count || 0}</div>
+              </div>
+            </div>
+            {fetchedArticle.author && (
+              <div>
+                <div className="text-xs font-bold text-slate-600 uppercase tracking-wide mb-1">
+                  Author
+                </div>
+                <div className="text-sm text-slate-900">{fetchedArticle.author}</div>
+              </div>
+            )}
+            {fetchedArticle.published_date && (
+              <div>
+                <div className="text-xs font-bold text-slate-600 uppercase tracking-wide mb-1">
+                  Published Date
+                </div>
+                <div className="text-sm text-slate-900">{fetchedArticle.published_date}</div>
+              </div>
+            )}
+            {fetchedArticle.description && (
+              <div>
+                <div className="text-xs font-bold text-slate-600 uppercase tracking-wide mb-1">
+                  Description
+                </div>
+                <div className="text-sm text-slate-700 italic">{fetchedArticle.description}</div>
+              </div>
+            )}
+            <div className="flex items-center gap-2 text-xs">
+              <span className={`px-2 py-1 rounded ${
+                fetchedArticle.fetch_success !== false ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'
+              } font-bold`}>
+                {fetchedArticle.fetch_success !== false ? '✓ Fetch Successful' : '✗ Fetch Failed'}
+              </span>
+            </div>
+          </motion.div>
+        </div>
+      )}
+
       {/* METRICS GRID */}
       <div>
         <div className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-4">
